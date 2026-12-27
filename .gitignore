@@ -1,0 +1,45 @@
+# Original task brief
+/requirements.md
+
+# Local environment and credentials
+.env
+.env.*
+.envrc
+.secrets/
+secrets/
+.credentials/
+credentials/
+.aws/
+.ssh/
+.kube/
+credential*.json
+secret*.json
+token*.json
+service-account*.json
+session*.json
+cookies*.json
+*.pem
+*.key
+*.p12
+*.pfx
+.htpasswd
+.netrc
+.npmrc
+.pypirc
+
+# Python and local temporary files
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage*
+.tmp/
+tmp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*~

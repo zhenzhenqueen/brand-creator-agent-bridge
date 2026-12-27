@@ -1,0 +1,9 @@
+{"scope": "record", "source": "screen_creators", "object_id": "requests[1]/creators[6]", "code": "missing_field"}
+{"scope": "record", "source": "plan_invite_batch", "object_id": "requests[2]/creatorIds[6]", "code": "missing_field"}
+{"scope": "record", "source": "screen_creators", "object_id": "requests[6]/creators[6]", "code": "missing_field"}
+{"scope": "request", "source": "draft_negotiation", "object_id": "requests[7]", "code": "missing_field"}
+{"scope": "request", "source": "screen_creators", "object_id": "requests[8]", "code": "quota_429", "retry_after_seconds": 30}
+{"scope": "request", "source": "draft_negotiation", "object_id": "requests[9]", "code": "auth_401"}
+{"scope": "request", "source": "plan_invite_batch", "object_id": "requests[10]", "code": "auth_403"}
+{"scope": "record", "source": "invite_result", "object_id": "inviteResults[8]", "code": "missing_field"}
+{"scope": "file", "source": "input_file", "object_id": "fixtures", "code": "invalid_json"}

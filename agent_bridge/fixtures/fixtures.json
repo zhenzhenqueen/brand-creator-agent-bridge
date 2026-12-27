@@ -1,0 +1,128 @@
+{
+  "asOf": "2027-01-05T12:00:00Z",
+  "creators": [
+    {
+      "creatorId": "creator-amber", "name": "Amber Studio", "platform": "TikTok",
+      "region": "GB", "language": "en", "skinTone": "medium", "gender": "female",
+      "followerCount": 30000, "avgViews": 4800, "hasContact": true,
+      "resolvedEmail": "  studio@example.test "
+    },
+    {
+      "creatorId": "creator-birch", "name": "Birch Studio", "platform": "TikTok",
+      "region": "GB", "language": "en", "skinTone": "medium", "gender": "male",
+      "followerCount": 30000, "avgViews": 5200, "hasContact": true,
+      "resolvedEmail": "studio@EXAMPLE.TEST"
+    },
+    {
+      "creatorId": "creator-cloud", "name": "Cloud Media", "platform": "TikTok",
+      "region": "CA", "language": "fr", "skinTone": "light", "gender": "female",
+      "followerCount": 11000, "avgViews": 2000, "hasContact": true,
+      "resolvedEmail": null
+    },
+    {
+      "creatorId": "creator-dune", "name": "Dune Media", "platform": "YouTube",
+      "region": "AU", "language": "en", "skinTone": "deep", "gender": "female",
+      "followerCount": 50000, "avgViews": 7000, "hasContact": true,
+      "resolvedEmail": "dune@example.test"
+    },
+    {
+      "creatorId": "creator-elm", "name": "Elm Media", "platform": "TikTok",
+      "region": "GB", "language": "en", "skinTone": "light", "gender": "male",
+      "followerCount": 41000, "avgViews": 9000, "hasContact": false,
+      "resolvedEmail": null
+    },
+    {
+      "creatorId": "creator-fir", "name": "Fir Studio", "platform": "TikTok",
+      "region": "GB", "language": "en", "skinTone": "medium", "gender": "female",
+      "avgViews": 2500, "hasContact": true
+    },
+    {
+      "creatorId": "creator-grove", "name": "Grove Studio", "platform": "TikTok",
+      "region": "GB", "language": "en", "skinTone": "medium", "gender": "female",
+      "followerCount": 22000, "avgViews": 3600, "hasContact": true,
+      "resolvedEmail": "grove+partner@example.test"
+    }
+  ],
+  "projects": [
+    {
+      "projectId": "project-spring", "expiresAt": "2027-01-31T00:00:00Z",
+      "priorInvites": {
+        "creator-dune": "queued",
+        "creator-grove": "failed/drain_budget_exceeded"
+      }
+    },
+    {
+      "projectId": "project-closed", "expiresAt": "2027-01-05T12:00:00Z",
+      "priorInvites": {}
+    }
+  ],
+  "threads": [
+    {
+      "threadId": "thread-aligned",
+      "negotiationItems": [{"proposal": "Discuss a draft schedule"}],
+      "deliverables": [{"kind": "short-video"}]
+    },
+    {
+      "threadId": "thread-unaligned",
+      "negotiationItems": [],
+      "deliverables": [{"kind": "short-video"}]
+    },
+    {
+      "threadId": "thread-incomplete",
+      "negotiationItems": []
+    }
+  ],
+  "requests": [
+    {"tool": "screen_creators", "params": {}},
+    {
+      "tool": "plan_invite_batch",
+      "params": {
+        "projectId": "project-spring",
+        "creatorIds": ["creator-amber", "creator-amber", "creator-birch", "creator-cloud", "creator-dune", "creator-fir", "creator-grove"]
+      }
+    },
+    {
+      "tool": "plan_invite_batch",
+      "params": {"projectId": "project-closed", "creatorIds": ["creator-amber"]}
+    },
+    {"tool": "draft_negotiation", "params": {"threadId": "thread-aligned"}},
+    {"tool": "draft_negotiation", "params": {"threadId": "thread-unaligned"}},
+    {
+      "tool": "screen_creators",
+      "params": {
+        "region": "gb", "language": "EN", "skinTone": "medium", "gender": "female",
+        "followerMin": 22000, "followerMax": 30000, "avgViewsMin": 3500, "avgViewsMax": 4800,
+        "mode": "keyword", "aiQuery": "STUDIO"
+      }
+    },
+    {"tool": "draft_negotiation", "params": {"threadId": "thread-incomplete"}},
+    {
+      "tool": "screen_creators", "params": {"region": "GB"},
+      "httpError": {"status": 429, "retryAfter": "30"}
+    },
+    {
+      "tool": "draft_negotiation", "params": {"threadId": "thread-aligned"},
+      "httpError": {"status": 401}
+    },
+    {
+      "tool": "plan_invite_batch",
+      "params": {"projectId": "project-spring", "creatorIds": ["creator-amber"]},
+      "httpError": {"status": 403}
+    },
+    {
+      "tool": "screen_creators",
+      "params": {"platform": "YouTube", "region": "AU"}
+    }
+  ],
+  "inviteResults": [
+    {"creatorId": "creator-amber", "status": "queued"},
+    {"creatorId": "creator-cloud", "status": "skipped", "reason": "no_email"},
+    {"creatorId": "creator-birch", "status": "duplicate", "reason": "duplicate_email"},
+    {"creatorId": "creator-grove", "projectId": "project-spring", "status": "failed", "reason": "drain_budget_exceeded"},
+    {"creatorId": "creator-fir", "status": "failed", "reason": "delivery_error"},
+    {"creatorId": "creator-dune", "status": "sent"},
+    {"creatorId": "creator-elm", "status": "delivered"},
+    {"creatorId": "creator-unresolved", "status": "skipped"},
+    {"creatorId": "creator-next", "status": "queued"}
+  ]
+}
